@@ -1,0 +1,148 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts are loaded with a <link> in
+ * src/routes/__root.tsx and named in the --font-* tokens below.
+ *
+ * Identidade visual do Empório Lume: para trocar as cores da marca, altere apenas
+ * os valores em :root (todos em oklch). Referência em hex ao lado de cada token.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-forest: var(--forest);
+  --color-leaf: var(--leaf);
+  --color-cream: var(--cream);
+  --color-amber: var(--amber);
+  --color-amber-deep: var(--amber-deep);
+  --color-mist: var(--mist);
+  --shadow-soft: 0 1px 2px oklch(0.274 0.016 168.9 / 4%), 0 6px 20px -8px oklch(0.274 0.016 168.9 / 10%);
+  --shadow-lift: 0 2px 4px oklch(0.274 0.016 168.9 / 5%), 0 14px 32px -12px oklch(0.274 0.016 168.9 / 16%);
+}
+
+:root {
+  --radius: 0.5rem;
+  --forest: oklch(0.364 0.058 171); /* #17483A */
+  --leaf: oklch(0.511 0.075 166.8); /* #36745D */
+  --cream: oklch(0.973 0.008 91.5); /* #F8F6F0 */
+  --amber: oklch(0.698 0.128 60.3); /* #D78942 */
+  --amber-deep: oklch(0.5 0.11 55); /* texto âmbar com contraste */
+  --mist: oklch(0.934 0.006 128.5); /* #E8EAE6 */
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.274 0.016 168.9); /* #202A26 */
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--forest);
+  --primary-foreground: oklch(0.985 0.005 91.5);
+  --secondary: var(--cream);
+  --secondary-foreground: var(--forest);
+  --muted: var(--cream);
+  --muted-foreground: oklch(0.47 0.017 168.7);
+  --accent: oklch(0.955 0.012 160);
+  --accent-foreground: var(--forest);
+  --destructive: oklch(0.52 0.17 27);
+  --destructive-foreground: oklch(0.985 0.005 91.5);
+  --border: var(--mist);
+  --input: oklch(0.87 0.008 150);
+  --ring: var(--leaf);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-amber-deep);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
